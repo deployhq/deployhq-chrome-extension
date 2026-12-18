@@ -1,7 +1,8 @@
 import { api } from '@/shared/api';
 import { getCredentials, getSettings } from '@/shared/storage';
 import { POLL_ALARM_NAME, STATUS_COLORS } from '@/shared/constants';
-import type { DeploymentStatus } from '@/shared/types';
+import type { DeploymentStatus, Project } from '@/shared/types';
+import type { NotificationScope } from '@/shared/storage';
 
 // Track deployment states to detect changes
 const lastKnownStatuses: Record<string, DeploymentStatus> = {};
@@ -77,14 +78,13 @@ async function pollDeployments() {
   }
 
   try {
-    const projects = await api.listProjects();
+    const [projects, settings] = await Promise.all([api.listProjects(), getSettings()]);
 
     let hasRunning = false;
     let hasFailed = false;
     let sawCompleted = false;
 
-    // Check latest deployment for each project (just first 10 projects to limit API calls)
-    const projectsToCheck = projects.slice(0, 10);
+    const projectsToCheck = selectProjectsToWatch(projects, settings.notificationScope);
 
     for (const project of projectsToCheck) {
       try {
@@ -141,6 +141,21 @@ async function pollDeployments() {
   } catch {
     updateBadge('error');
   }
+}
+
+// Limits API calls per poll: one deployments request per watched project.
+const MAX_WATCHED_PROJECTS = 10;
+
+// Starred projects are always watched first, so they are never pushed out by
+// the cap. "Starred only" falls back to all projects when nothing is starred,
+// rather than silently watching nothing.
+function selectProjectsToWatch(projects: Project[], scope: NotificationScope): Project[] {
+  const starred = projects.filter((p) => p.starred);
+  if (scope === 'starred' && starred.length > 0) {
+    return starred.slice(0, MAX_WATCHED_PROJECTS);
+  }
+  const unstarred = projects.filter((p) => !p.starred);
+  return [...starred, ...unstarred].slice(0, MAX_WATCHED_PROJECTS);
 }
 
 function updateBadge(state: 'ok' | 'running' | 'failed' | 'error' | 'disconnected' | 'completed') {
