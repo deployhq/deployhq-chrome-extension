@@ -1,10 +1,33 @@
 import { api } from '@/shared/api';
-import { getCredentials, getSettings } from '@/shared/storage';
+import { getCredentials, getSettings, CREDENTIALS_KEY, SETTINGS_KEY } from '@/shared/storage';
 import { POLL_ALARM_NAME, STATUS_COLORS } from '@/shared/constants';
-import type { DeploymentStatus } from '@/shared/types';
+import type { DeploymentStatus, Project } from '@/shared/types';
+import type { NotificationScope } from '@/shared/storage';
 
-// Track deployment states to detect changes
-const lastKnownStatuses: Record<string, DeploymentStatus> = {};
+// The latest deployment seen per project, so we only notify about changes.
+// Kept in session storage, not a module variable: Chrome stops this worker
+// after ~30s idle, which is shorter than the poll interval, so in-memory state
+// was lost before every poll and every result was announced again. Session
+// storage survives the worker stopping and is cleared when the browser closes.
+const SEEN_DEPLOYMENTS_KEY = 'deployhq_seen_deployments';
+
+interface SeenDeployment {
+  identifier: string;
+  status: DeploymentStatus;
+}
+
+type SeenDeployments = Record<string, SeenDeployment>;
+
+async function loadSeenDeployments(): Promise<SeenDeployments> {
+  const result = await chrome.storage.session.get(SEEN_DEPLOYMENTS_KEY);
+  return result[SEEN_DEPLOYMENTS_KEY] ?? {};
+}
+
+async function saveSeenDeployments(seen: SeenDeployments): Promise<void> {
+  await chrome.storage.session.set({ [SEEN_DEPLOYMENTS_KEY]: seen });
+}
+
+let pollInFlight: Promise<void> | null = null;
 let completedBadgeResetTimeout: ReturnType<typeof setTimeout> | undefined;
 
 // Setup polling alarm on install
@@ -15,6 +38,26 @@ chrome.runtime.onInstalled.addListener(() => {
 // Re-setup on startup
 chrome.runtime.onStartup.addListener(() => {
   setupPolling();
+});
+
+// Install and startup are not the only times polling must (re)start: logging
+// in, logging out and changing the poll interval all happen in the popup,
+// which saves to storage. Other settings (theme, notification scope) are read
+// on every poll and need no restart.
+chrome.storage.onChanged.addListener((changes, areaName) => {
+  if (areaName !== 'local') return;
+  const credentialsChanged = CREDENTIALS_KEY in changes;
+  const settingsChange = changes[SETTINGS_KEY];
+  const intervalChanged =
+    settingsChange !== undefined &&
+    settingsChange.oldValue?.pollIntervalSeconds !== settingsChange.newValue?.pollIntervalSeconds;
+  if (credentialsChanged) {
+    // A different (or no) account: its projects' history doesn't apply.
+    // Clear it before the first poll reads it.
+    chrome.storage.session.remove(SEEN_DEPLOYMENTS_KEY).finally(() => setupPolling());
+  } else if (intervalChanged) {
+    setupPolling();
+  }
 });
 
 // Handle alarm
@@ -69,7 +112,18 @@ async function setupPolling() {
   pollDeployments();
 }
 
-async function pollDeployments() {
+// The alarm and setupPolling can both start a poll; overlapping polls would
+// read the same seen-state and notify twice.
+function pollDeployments(): Promise<void> {
+  if (!pollInFlight) {
+    pollInFlight = runPoll().finally(() => {
+      pollInFlight = null;
+    });
+  }
+  return pollInFlight;
+}
+
+async function runPoll() {
   const creds = await getCredentials();
   if (!creds) {
     updateBadge('disconnected');
@@ -77,14 +131,17 @@ async function pollDeployments() {
   }
 
   try {
-    const projects = await api.listProjects();
+    const [projects, settings, seen] = await Promise.all([
+      api.listProjects(),
+      getSettings(),
+      loadSeenDeployments(),
+    ]);
 
     let hasRunning = false;
     let hasFailed = false;
     let sawCompleted = false;
 
-    // Check latest deployment for each project (just first 10 projects to limit API calls)
-    const projectsToCheck = projects.slice(0, 10);
+    const projectsToCheck = selectProjectsToWatch(projects, settings.notificationScope);
 
     for (const project of projectsToCheck) {
       try {
@@ -92,8 +149,7 @@ async function pollDeployments() {
         if (deps.records.length === 0) continue;
 
         const latest = deps.records[0];
-        const key = `${project.permalink}:${latest.identifier}`;
-        const previousStatus = lastKnownStatuses[key];
+        const previous = seen[project.permalink];
 
         if (latest.status === 'running' || latest.status === 'pending') {
           hasRunning = true;
@@ -102,21 +158,33 @@ async function pollDeployments() {
           hasFailed = true;
         }
 
-        // Notify on status change, or on first sight of a terminal status
-        if (previousStatus !== latest.status) {
-          if (previousStatus || latest.status === 'completed' || latest.status === 'failed') {
-            await notifyStatusChange(project.name, latest.status);
-          }
+        // First time we see a project (new login, new browser session, or it
+        // just became watched): record it silently rather than announcing
+        // results that happened before we were watching. After that, notify
+        // when a new deployment appears or the current one changes status.
+        const changed =
+          previous !== undefined &&
+          (previous.identifier !== latest.identifier || previous.status !== latest.status);
+        if (changed) {
+          await notifyStatusChange(project.name, latest.status);
           if (latest.status === 'completed') {
             sawCompleted = true;
           }
         }
 
-        lastKnownStatuses[key] = latest.status;
+        seen[project.permalink] = { identifier: latest.identifier, status: latest.status };
       } catch {
         // Skip individual project errors
       }
     }
+
+    // Forget projects no longer watched, so one that becomes watched again
+    // is recorded silently instead of announcing what happened meanwhile.
+    const watched = new Set(projectsToCheck.map((p) => p.permalink));
+    for (const permalink of Object.keys(seen)) {
+      if (!watched.has(permalink)) delete seen[permalink];
+    }
+    await saveSeenDeployments(seen);
 
     if (completedBadgeResetTimeout !== undefined) {
       clearTimeout(completedBadgeResetTimeout);
@@ -141,6 +209,21 @@ async function pollDeployments() {
   } catch {
     updateBadge('error');
   }
+}
+
+// Limits API calls per poll: one deployments request per watched project.
+const MAX_WATCHED_PROJECTS = 10;
+
+// Starred projects are always watched first, so they are never pushed out by
+// the cap. "Starred only" falls back to all projects when nothing is starred,
+// rather than silently watching nothing.
+function selectProjectsToWatch(projects: Project[], scope: NotificationScope): Project[] {
+  const starred = projects.filter((p) => p.starred);
+  if (scope === 'starred' && starred.length > 0) {
+    return starred.slice(0, MAX_WATCHED_PROJECTS);
+  }
+  const unstarred = projects.filter((p) => !p.starred);
+  return [...starred, ...unstarred].slice(0, MAX_WATCHED_PROJECTS);
 }
 
 function updateBadge(state: 'ok' | 'running' | 'failed' | 'error' | 'disconnected' | 'completed') {

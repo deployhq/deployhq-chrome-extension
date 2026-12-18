@@ -1,13 +1,15 @@
 import type { Credentials } from './types';
 
-const CREDENTIALS_KEY = 'deployhq_credentials';
-const SETTINGS_KEY = 'deployhq_settings';
+export const CREDENTIALS_KEY = 'deployhq_credentials';
+export const SETTINGS_KEY = 'deployhq_settings';
 
 export type ThemePreference = 'light' | 'dark' | 'system';
+export type NotificationScope = 'all' | 'starred';
 
 export interface Settings {
   pollIntervalSeconds: number;
   notificationsEnabled: boolean;
+  notificationScope: NotificationScope;
   gitPlatformIntegration: boolean;
   theme: ThemePreference;
 }
@@ -15,6 +17,7 @@ export interface Settings {
 const DEFAULT_SETTINGS: Settings = {
   pollIntervalSeconds: 60,
   notificationsEnabled: true,
+  notificationScope: 'all',
   gitPlatformIntegration: true,
   theme: 'system',
 };

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import type { AppView } from '@/shared/types';
-import { getSettings, saveSettings, clearCredentials, type Settings as SettingsType, type ThemePreference } from '@/shared/storage';
+import { getSettings, saveSettings, clearCredentials, type Settings as SettingsType, type ThemePreference, type NotificationScope } from '@/shared/storage';
 import { api } from '@/shared/api';
 
 interface SettingsProps {
@@ -23,6 +23,12 @@ export default function Settings({ onNavigate, theme, onThemeChange }: SettingsP
     await saveSettings({ [key]: value });
   };
 
+  const handleScopeChange = async (value: NotificationScope) => {
+    if (!settings) return;
+    setSettings({ ...settings, notificationScope: value });
+    await saveSettings({ notificationScope: value });
+  };
+
   const handleLogout = async () => {
     await clearCredentials();
     api.clearCache();
@@ -42,6 +48,34 @@ export default function Settings({ onNavigate, theme, onThemeChange }: SettingsP
           checked={settings.notificationsEnabled}
           onChange={(v) => handleToggle('notificationsEnabled', v)}
         />
+
+        {settings.notificationsEnabled && (
+          <div className="pl-12">
+            <p className="text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">Notify me about</p>
+            <div className="flex gap-1 bg-gray-100 dark:bg-gray-800 rounded-lg p-1">
+              {(['all', 'starred'] as const).map((option) => (
+                <button
+                  key={option}
+                  type="button"
+                  aria-pressed={settings.notificationScope === option}
+                  onClick={() => handleScopeChange(option)}
+                  className={`flex-1 text-xs py-1.5 rounded-md font-medium transition-colors ${
+                    settings.notificationScope === option
+                      ? 'bg-white dark:bg-gray-600 text-gray-900 dark:text-gray-100 shadow-sm'
+                      : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'
+                  }`}
+                >
+                  {option === 'all' ? 'All projects' : 'Starred projects'}
+                </button>
+              ))}
+            </div>
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+              {settings.notificationScope === 'starred'
+                ? 'Star projects from the dashboard. If none are starred, all projects are used.'
+                : 'Starred projects are checked first.'}
+            </p>
+          </div>
+        )}
 
         <ToggleRow
           label="Git platform integration"
