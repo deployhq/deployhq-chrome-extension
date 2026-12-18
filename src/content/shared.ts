@@ -1,7 +1,23 @@
 import type { Project } from '@/shared/types';
 
-// Inject styles programmatically (avoids @crxjs/vite-plugin CSS manifest bug)
+// DM Sans is registered under its own family name so it never clashes with a
+// "DM Sans" the host page may define. Font files are web_accessible_resources.
+const FONT_FAMILY = 'DeployHQ DM Sans';
+const fontFace = (file: string, weight: number) => `
+@font-face {
+  font-family: "${FONT_FAMILY}";
+  src: url("${chrome.runtime.getURL(`fonts/${file}`)}") format("woff2");
+  font-weight: ${weight};
+  font-style: normal;
+  font-display: swap;
+}`;
+
+// Inject styles programmatically (avoids @crxjs/vite-plugin CSS manifest bug).
+// Colours, radius and shadows follow the DeployHQ app design system.
 const STYLES = `
+${fontFace('DMSans-Regular.woff2', 400)}
+${fontFace('DMSans-Medium.woff2', 500)}
+${fontFace('DMSans-Bold.woff2', 700)}
 .deployhq-btn {
   display: inline-flex;
   align-items: center;
@@ -9,27 +25,41 @@ const STYLES = `
   padding: 3px 12px;
   font-size: 12px;
   font-weight: 500;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  color: #fff;
+  font-family: "${FONT_FAMILY}", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  color: #ffffff;
   background-color: #5740cf;
-  border: 1px solid rgba(0, 0, 0, 0.15);
-  border-radius: 6px;
+  border: 1px solid #5740cf;
+  border-radius: 3px;
   cursor: pointer;
   line-height: 20px;
   white-space: nowrap;
-  transition: background-color 0.15s;
+  transition: background-color 120ms cubic-bezier(0.2, 0, 0, 1), border-color 120ms cubic-bezier(0.2, 0, 0, 1);
   text-decoration: none;
 }
 .deployhq-btn:hover {
   background-color: #4f3fa2;
+  border-color: #4f3fa2;
+}
+.deployhq-btn:active {
+  background-color: #4b25bb;
+  border-color: #4b25bb;
+}
+.deployhq-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(87, 64, 207, 0.2);
 }
 .deployhq-btn--secondary {
   background-color: transparent;
   color: #5740cf;
-  border: 1px solid #5740cf;
+  border: 1px solid #e4dfff;
 }
 .deployhq-btn--secondary:hover {
   background-color: #f3f1ff;
+  border-color: #e4dfff;
+}
+.deployhq-btn--secondary:active {
+  background-color: #e4dfff;
+  border-color: #e4dfff;
 }
 .deployhq-btn svg {
   width: 16px;
@@ -41,20 +71,22 @@ const STYLES = `
   bottom: 20px;
   right: 20px;
   padding: 12px 16px;
-  background: #1f2937;
-  color: #fff;
+  background: #150547;
+  color: #ffffff;
   border-radius: 8px;
-  font-size: 13px;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 22px;
+  font-family: "${FONT_FAMILY}", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   z-index: 99999;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  animation: deployhq-slide-in 0.3s ease-out;
+  box-shadow: 0 10px 30px rgba(15, 8, 38, 0.08), 0 2px 6px rgba(15, 8, 38, 0.04);
+  animation: deployhq-slide-in 0.3s cubic-bezier(0.2, 0, 0, 1);
 }
 .deployhq-toast--success {
-  background: #059669;
+  background: #40cf9f;
+  color: #150547;
 }
 .deployhq-toast--error {
-  background: #dc2626;
+  background: #e51515;
 }
 @keyframes deployhq-slide-in {
   from { transform: translateY(20px); opacity: 0; }

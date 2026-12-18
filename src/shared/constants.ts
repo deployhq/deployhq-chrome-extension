@@ -3,13 +3,12 @@ export const DEFAULT_POLL_INTERVAL_MINUTES = 1;
 
 export const DEPLOYHQ_DASHBOARD_URL = 'https://www.deployhq.com/app';
 
-export const STATUS_COLORS = {
-  completed: '#22c55e',
-  failed: '#ef4444',
-  running: '#3b82f6',
-  pending: '#f59e0b',
-  cancelled: '#6b7280',
-  preview_pending: '#8b5cf6',
+// Toolbar badge fills (white text), from the app design system's solid tones.
+export const BADGE_COLORS = {
+  running: '#066b84', // info solid
+  completed: '#33ad60', // success
+  failed: '#e51515', // danger solid
+  error: '#5d5d5d', // neutral
 } as const;
 
 export const STATUS_LABELS = {

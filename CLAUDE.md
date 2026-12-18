@@ -42,14 +42,21 @@ src/
     github.ts                    # GitHub PR/branch/repo pages
     gitlab.ts                    # GitLab MR/branch pages
     bitbucket.ts                 # Bitbucket PR/branch pages
-    shared.ts                    # Button creation, project matching, toast
-    github.css                   # Shared styles for injected buttons
+    shared.ts                    # Button creation, injected styles + DM Sans, project matching, toast
   shared/                        # Used by all layers
     api.ts                       # DeployHQ API client (HTTP Basic Auth)
     types.ts                     # TypeScript types matching API responses
     storage.ts                   # Chrome storage wrapper (credentials, settings)
-    constants.ts                 # Status colors, protocol labels
+    constants.ts                 # Badge colors, status/protocol labels
 ```
+
+## Styling
+
+The popup and injected buttons follow the DeployHQ app design system (`deployhq/app/frontend/design_system/tokens.css`):
+
+- Tokens live as CSS variables in `src/popup/index.css` (light on `:root`, dark on `.dark`) and are exposed as semantic Tailwind colors in `tailwind.config.ts` (`bg-page`, `bg-surface`, `text-fg-muted`, `border-line`, `bg-accent`, `text-danger-fg`, …). Use these instead of Tailwind's default palettes; they switch theme on their own, so no `dark:` color variants.
+- Font: DM Sans (400/500/700 only, so no `font-semibold`), bundled in `public/fonts/` and exposed to git platform pages via `web_accessible_resources`.
+- Radius: `rounded` (3px) for controls, panels and buttons; `rounded-md` (8px) for popovers and toasts; `rounded-full` only for badges and dots.
 
 ## API Integration
 

@@ -45,7 +45,7 @@ export default function App() {
   if (loading || !view || !themeLoaded) {
     return (
       <div className="flex items-center justify-center h-[500px]">
-        <div className="animate-spin rounded-full h-8 w-8 border-2 border-deployhq-600 border-t-transparent" />
+        <div className="animate-spin rounded-full h-8 w-8 border-2 border-accent border-t-transparent" />
       </div>
     );
   }
@@ -53,7 +53,7 @@ export default function App() {
   const showHeader = view.type !== 'login';
 
   return (
-    <div className="min-h-[500px] flex flex-col bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100">
+    <div className="min-h-[500px] flex flex-col bg-page text-fg">
       {showHeader && (
         <Header
           view={view}

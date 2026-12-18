@@ -39,7 +39,7 @@ export default function Settings({ onNavigate, theme, onThemeChange }: SettingsP
 
   return (
     <div className="p-4 space-y-4">
-      <h2 className="text-sm font-bold text-gray-900 dark:text-gray-100">Settings</h2>
+      <h2 className="text-sm font-bold text-fg">Settings</h2>
 
       <div className="space-y-3">
         <ToggleRow
@@ -51,25 +51,25 @@ export default function Settings({ onNavigate, theme, onThemeChange }: SettingsP
 
         {settings.notificationsEnabled && (
           <div className="pl-12">
-            <p className="text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">Notify me about</p>
-            <div className="flex gap-1 bg-gray-100 dark:bg-gray-800 rounded-lg p-1">
+            <p className="text-xs font-medium text-fg mb-1">Notify me about</p>
+            <div className="flex gap-1 bg-neutral-soft-strong rounded p-1">
               {(['all', 'starred'] as const).map((option) => (
                 <button
                   key={option}
                   type="button"
                   aria-pressed={settings.notificationScope === option}
                   onClick={() => handleScopeChange(option)}
-                  className={`flex-1 text-xs py-1.5 rounded-md font-medium transition-colors ${
+                  className={`flex-1 text-xs py-1.5 rounded font-medium transition-colors ${
                     settings.notificationScope === option
-                      ? 'bg-white dark:bg-gray-600 text-gray-900 dark:text-gray-100 shadow-sm'
-                      : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'
+                      ? 'bg-surface text-fg shadow-sm'
+                      : 'text-fg-muted hover:text-fg'
                   }`}
                 >
                   {option === 'all' ? 'All projects' : 'Starred projects'}
                 </button>
               ))}
             </div>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+            <p className="text-xs text-fg-muted mt-1">
               {settings.notificationScope === 'starred'
                 ? 'Star projects from the dashboard. If none are starred, all projects are used.'
                 : 'Starred projects are checked first.'}
@@ -85,19 +85,19 @@ export default function Settings({ onNavigate, theme, onThemeChange }: SettingsP
         />
       </div>
 
-      <div className="pt-3 border-t border-gray-200 dark:border-gray-700">
-        <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">
+      <div className="pt-3 border-t border-line">
+        <label className="block text-xs font-medium text-fg mb-1">
           Theme
         </label>
-        <div className="flex gap-1 bg-gray-100 dark:bg-gray-800 rounded-lg p-1">
+        <div className="flex gap-1 bg-neutral-soft-strong rounded p-1">
           {(['light', 'system', 'dark'] as const).map((option) => (
             <button
               key={option}
               onClick={() => onThemeChange(option)}
-              className={`flex-1 text-xs py-1.5 rounded-md font-medium transition-colors ${
+              className={`flex-1 text-xs py-1.5 rounded font-medium transition-colors ${
                 theme === option
-                  ? 'bg-white dark:bg-gray-600 text-gray-900 dark:text-gray-100 shadow-sm'
-                  : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'
+                  ? 'bg-surface text-fg shadow-sm'
+                  : 'text-fg-muted hover:text-fg'
               }`}
             >
               {option === 'light' && 'Light'}
@@ -108,8 +108,8 @@ export default function Settings({ onNavigate, theme, onThemeChange }: SettingsP
         </div>
       </div>
 
-      <div className="pt-3 border-t border-gray-200 dark:border-gray-700">
-        <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">
+      <div className="pt-3 border-t border-line">
+        <label className="block text-xs font-medium text-fg mb-1">
           Poll interval (seconds)
         </label>
         <select
@@ -119,7 +119,7 @@ export default function Settings({ onNavigate, theme, onThemeChange }: SettingsP
             setSettings({ ...settings, pollIntervalSeconds: val });
             await saveSettings({ pollIntervalSeconds: val });
           }}
-          className="w-full text-sm px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-deployhq-500 bg-white dark:bg-gray-800 dark:text-gray-100"
+          className="w-full text-sm px-3 py-2 border border-line-control rounded focus:outline-none focus:border-accent focus:shadow-focus bg-surface text-fg"
         >
           <option value={30}>30 seconds</option>
           <option value={60}>1 minute</option>
@@ -128,16 +128,16 @@ export default function Settings({ onNavigate, theme, onThemeChange }: SettingsP
         </select>
       </div>
 
-      <div className="pt-3 border-t border-gray-200 dark:border-gray-700">
+      <div className="pt-3 border-t border-line">
         <button
           onClick={handleLogout}
-          className="w-full text-sm text-red-600 dark:text-red-400 hover:text-red-800 dark:hover:text-red-300 font-medium py-2 border border-red-200 dark:border-red-800 hover:border-red-300 dark:hover:border-red-700 rounded-lg transition-colors"
+          className="w-full text-sm text-danger-fg hover:bg-danger-soft font-medium py-2 border border-danger-border rounded transition-colors"
         >
           Disconnect account
         </button>
       </div>
 
-      <p className="text-center text-xs text-gray-400 dark:text-gray-500 pt-2">
+      <p className="text-center text-xs text-fg-faint pt-2">
         DeployHQ Chrome Extension v1.0.0
       </p>
     </div>
@@ -164,7 +164,7 @@ function ToggleRow({
           aria-checked={checked}
           onClick={() => onChange(!checked)}
           className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${
-            checked ? 'bg-deployhq-600' : 'bg-gray-300 dark:bg-gray-600'
+            checked ? 'bg-accent' : 'bg-line-control'
           }`}
         >
           <span
@@ -175,8 +175,8 @@ function ToggleRow({
         </button>
       </div>
       <div>
-        <p className="text-sm font-medium text-gray-900 dark:text-gray-100">{label}</p>
-        <p className="text-xs text-gray-500 dark:text-gray-400">{description}</p>
+        <p className="text-sm font-medium text-fg">{label}</p>
+        <p className="text-xs text-fg-muted">{description}</p>
       </div>
     </label>
   );
