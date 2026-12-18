@@ -178,6 +178,12 @@ async function runPoll() {
       }
     }
 
+    // Forget projects no longer watched, so one that becomes watched again
+    // is recorded silently instead of announcing what happened meanwhile.
+    const watched = new Set(projectsToCheck.map((p) => p.permalink));
+    for (const permalink of Object.keys(seen)) {
+      if (!watched.has(permalink)) delete seen[permalink];
+    }
     await saveSeenDeployments(seen);
 
     if (completedBadgeResetTimeout !== undefined) {
