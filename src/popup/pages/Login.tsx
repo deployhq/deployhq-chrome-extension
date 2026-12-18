@@ -54,7 +54,7 @@ export default function Login({ onSuccess }: LoginProps) {
           <label htmlFor="subdomain" className="block text-xs font-medium text-fg mb-1">
             Account subdomain
           </label>
-          <div className="flex items-center">
+          <div className="flex items-stretch">
             <input
               id="subdomain"
               type="text"
@@ -62,9 +62,9 @@ export default function Login({ onSuccess }: LoginProps) {
               onChange={(e) => setSubdomain(e.target.value)}
               placeholder="mycompany"
               required
-              className="flex-1 text-sm px-3 py-2 border border-line-control rounded-l focus:outline-none focus:border-accent focus:shadow-focus bg-surface text-fg placeholder:text-fg-faint"
+              className="flex-1 text-sm px-3 py-2 border border-line-control rounded-l focus:outline-none focus:border-focus focus:shadow-focus bg-surface text-fg placeholder:text-fg-faint"
             />
-            <span className="text-xs text-fg-muted bg-neutral-soft-strong border border-l-0 border-line-control px-2 py-2 rounded-r">
+            <span className="flex items-center text-xs text-fg-muted bg-neutral-soft-strong border border-l-0 border-line-control px-2 rounded-r">
               .deployhq.com
             </span>
           </div>
@@ -81,7 +81,7 @@ export default function Login({ onSuccess }: LoginProps) {
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
             required
-            className="w-full text-sm px-3 py-2 border border-line-control rounded focus:outline-none focus:border-accent focus:shadow-focus bg-surface text-fg placeholder:text-fg-faint"
+            className="w-full text-sm px-3 py-2 border border-line-control rounded focus:outline-none focus:border-focus focus:shadow-focus bg-surface text-fg placeholder:text-fg-faint"
           />
         </div>
 
@@ -96,7 +96,7 @@ export default function Login({ onSuccess }: LoginProps) {
             onChange={(e) => setApiKey(e.target.value)}
             placeholder="Your 40-character API key"
             required
-            className="w-full text-sm px-3 py-2 border border-line-control rounded focus:outline-none focus:border-accent focus:shadow-focus bg-surface text-fg placeholder:text-fg-faint"
+            className="w-full text-sm px-3 py-2 border border-line-control rounded focus:outline-none focus:border-focus focus:shadow-focus bg-surface text-fg placeholder:text-fg-faint"
           />
         </div>
 
@@ -113,7 +113,7 @@ export default function Login({ onSuccess }: LoginProps) {
         </button>
       </form>
 
-      <p className="text-center text-xs text-fg-faint mt-4">
+      <p className="text-center text-xs text-fg-muted mt-4">
         Don&apos;t have an account?{' '}
         <a
           href="https://www.deployhq.com/signup"

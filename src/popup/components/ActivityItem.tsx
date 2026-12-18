@@ -66,9 +66,9 @@ export default function ActivityItem({ event, onProjectClick }: ActivityItemProp
           ) : (
             <span className="font-medium">{event.project.name}</span>
           )}
-          {servers && <span className="text-fg-faint"> &middot; {servers}</span>}
+          {servers && <span className="text-fg-muted"> &middot; {servers}</span>}
         </p>
-        <p className="text-xs text-fg-faint mt-0.5">
+        <p className="text-xs text-fg-muted mt-0.5">
           {event.user} &middot; {formatRelativeTime(event.created_at)}
         </p>
       </div>

@@ -55,7 +55,9 @@ src/
 The popup and injected buttons follow the DeployHQ app design system (`deployhq/app/frontend/design_system/tokens.css`):
 
 - Tokens live as CSS variables in `src/popup/index.css` (light on `:root`, dark on `.dark`) and are exposed as semantic Tailwind colors in `tailwind.config.ts` (`bg-page`, `bg-surface`, `text-fg-muted`, `border-line`, `bg-accent`, `text-danger-fg`, …). Use these instead of Tailwind's default palettes; they switch theme on their own, so no `dark:` color variants.
-- Font: DM Sans (400/500/700 only, so no `font-semibold`), bundled in `public/fonts/` and exposed to git platform pages via `web_accessible_resources`.
+- Font: DM Sans (400/500/700 only, so no `font-semibold`), bundled in `public/fonts/` and exposed to git platform pages via `web_accessible_resources`. The `.woff2` files are byte-identical copies of `deployhq/app/assets/fonts/DMSans-*.woff2` (same files as the website's); licence in `public/fonts/OFL.txt` (from google/fonts `ofl/dmsans`). SHA-256: Regular `2c7afda5836bf01dd13de132b4e1302dd19fefb131ac7d1565c1c636cd228d19`, Medium `2d897055c59ec34678cf6b6e4e0751e29857b760a94444c439bdd6e275df0032`, Bold `4e7327e3b5e640259d0370898211c1ff912cd28676c59ba140f32bf8be75351f`.
+- Text: `text-fg-faint` (disabled colour, below 4.5:1) is for placeholders and disabled controls only; readable secondary copy uses `text-fg-muted`. Focus states use `border-focus` / `outline-focus` (purple in light, light violet in dark).
+- Surfaces: the popup's page background is `bg-page` (gray-50), so tinted panels, section headers and row hovers on it use `bg-neutral-soft-strong`.
 - Radius: `rounded` (3px) for controls, panels and buttons; `rounded-md` (8px) for popovers and toasts; `rounded-full` only for badges and dots.
 
 ## API Integration

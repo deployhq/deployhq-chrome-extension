@@ -82,7 +82,7 @@ export default function Dashboard({ onNavigate }: DashboardProps) {
   const tabClasses = (t: Tab) =>
     `px-4 py-2 text-sm ${
       tab === t
-        ? 'text-accent-text border-b-2 border-accent font-medium'
+        ? 'text-accent-text border-b-2 border-accent-text font-medium'
         : 'text-fg-muted hover:text-fg'
     }`;
 
@@ -107,7 +107,7 @@ export default function Dashboard({ onNavigate }: DashboardProps) {
             </div>
           )}
           <div className="mt-1">
-            <h3 className="px-4 py-2 text-xs font-bold text-fg-muted uppercase tracking-wider bg-subtle">
+            <h3 className="px-4 py-2 text-xs font-bold text-fg-muted uppercase tracking-wider bg-neutral-soft-strong">
               Recent Activity
             </h3>
             {events.length === 0 ? (
@@ -139,7 +139,7 @@ export default function Dashboard({ onNavigate }: DashboardProps) {
               placeholder="Search projects..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full text-sm px-3 py-2 border border-line-control rounded focus:outline-none focus:border-accent focus:shadow-focus bg-surface text-fg placeholder:text-fg-faint"
+              className="w-full text-sm px-3 py-2 border border-line-control rounded focus:outline-none focus:border-focus focus:shadow-focus bg-surface text-fg placeholder:text-fg-faint"
             />
           </div>
 
@@ -172,7 +172,7 @@ function ProjectRow({ project, onClick, onStar }: { project: Project; onClick: (
 
   return (
     <li>
-      <div className="flex items-center hover:bg-hovered transition-colors">
+      <div className="flex items-center hover:bg-neutral-soft-strong transition-colors">
         <button
           onClick={onClick}
           className="flex-1 px-4 py-3 flex items-center gap-3 text-left min-w-0"
@@ -187,7 +187,7 @@ function ProjectRow({ project, onClick, onStar }: { project: Project; onClick: (
             </p>
           </div>
           <div className="text-right shrink-0">
-            <p className="text-xs text-fg-faint">{lastDeployed}</p>
+            <p className="text-xs text-fg-muted">{lastDeployed}</p>
           </div>
         </button>
         <button
@@ -196,7 +196,7 @@ function ProjectRow({ project, onClick, onStar }: { project: Project; onClick: (
           aria-label={project.starred ? 'Unstar project' : 'Star project'}
         >
           <svg
-            className={`w-4 h-4 ${project.starred ? 'text-warning-fg fill-current' : 'text-fg-faint hover:text-warning-fg'} transition-colors`}
+            className={`w-4 h-4 ${project.starred ? 'text-warning-dot fill-current' : 'text-fg-muted hover:text-warning-dot'} transition-colors`}
             viewBox="0 0 24 24"
             stroke="currentColor"
             strokeWidth={2}

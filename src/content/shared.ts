@@ -44,22 +44,26 @@ ${fontFace('DMSans-Bold.woff2', 700)}
   background-color: #4b25bb;
   border-color: #4b25bb;
 }
+/* Solid ring with a white gap: >=3:1 on light and dark host pages, and kept in
+   forced-colors mode (which drops box-shadow but paints outlines). */
 .deployhq-btn:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(87, 64, 207, 0.2);
+  outline: 2px solid #5740cf;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #ffffff;
 }
+/* Opaque surface so text and border keep their contrast on dark host themes. */
 .deployhq-btn--secondary {
-  background-color: transparent;
+  background-color: #ffffff;
   color: #5740cf;
-  border: 1px solid #e4dfff;
+  border: 1px solid #5740cf;
 }
 .deployhq-btn--secondary:hover {
   background-color: #f3f1ff;
-  border-color: #e4dfff;
+  border-color: #5740cf;
 }
 .deployhq-btn--secondary:active {
   background-color: #e4dfff;
-  border-color: #e4dfff;
+  border-color: #4b25bb;
 }
 .deployhq-btn svg {
   width: 16px;

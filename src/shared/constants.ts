@@ -6,7 +6,7 @@ export const DEPLOYHQ_DASHBOARD_URL = 'https://www.deployhq.com/app';
 // Toolbar badge fills (white text), from the app design system's solid tones.
 export const BADGE_COLORS = {
   running: '#066b84', // info solid
-  completed: '#33ad60', // success
+  completed: '#1e6639', // success-700 (white text needs ≥4.5:1)
   failed: '#e51515', // danger solid
   error: '#5d5d5d', // neutral
 } as const;

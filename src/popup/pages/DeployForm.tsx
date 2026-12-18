@@ -231,7 +231,7 @@ export default function DeployForm({ permalink, branch: initialBranch, revision:
               value={selectedTarget}
               onChange={(e) => handleTargetChange(e.target.value)}
               required
-              className="w-full text-sm px-3 py-2 border border-line-control rounded focus:outline-none focus:border-accent focus:shadow-focus bg-surface text-fg"
+              className="w-full text-sm px-3 py-2 border border-line-control rounded focus:outline-none focus:border-focus focus:shadow-focus bg-surface text-fg"
             >
               <option value="">Select target...</option>
               {groups.length > 0 && (
@@ -264,7 +264,7 @@ export default function DeployForm({ permalink, branch: initialBranch, revision:
               id="branch"
               value={selectedBranch}
               onChange={(e) => setSelectedBranch(e.target.value)}
-              className="w-full text-sm px-3 py-2 border border-line-control rounded focus:outline-none focus:border-accent focus:shadow-focus bg-surface text-fg"
+              className="w-full text-sm px-3 py-2 border border-line-control rounded focus:outline-none focus:border-focus focus:shadow-focus bg-surface text-fg"
             >
               {branches.map((b) => (
                 <option key={b} value={b}>
@@ -280,7 +280,7 @@ export default function DeployForm({ permalink, branch: initialBranch, revision:
               <label className="block text-xs font-medium text-fg mb-1">
                 Revision
               </label>
-              <code className="block text-xs text-fg-muted bg-subtle px-3 py-2 rounded font-mono">
+              <code className="block text-xs text-fg-muted bg-neutral-soft-strong px-3 py-2 rounded font-mono">
                 {initialRevision}
               </code>
             </div>
@@ -293,7 +293,7 @@ export default function DeployForm({ permalink, branch: initialBranch, revision:
           <button
             type="submit"
             disabled={deploying || !selectedTarget}
-            className="w-full bg-accent hover:bg-accent-hover active:bg-accent-active text-accent-on focus-visible:outline-none focus-visible:shadow-focus text-sm font-medium py-2.5 rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+            className="w-full bg-accent hover:bg-accent-hover active:bg-accent-active text-accent-on focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus text-sm font-medium py-2.5 rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
           >
             {deploying ? (
               <>

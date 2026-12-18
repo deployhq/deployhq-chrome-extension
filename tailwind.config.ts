@@ -49,13 +49,13 @@ const config: Config = {
       colors: {
         page: v('color-bg-page'),
         surface: v('color-bg-surface'),
-        subtle: v('color-bg-subtle'),
-        hovered: v('color-bg-hover'),
         inverse: v('color-bg-inverse'),
         header: v('color-bg-header'),
+        focus: v('color-focus'),
         fg: {
           DEFAULT: v('color-text'),
           muted: v('color-text-muted'),
+          // Disabled controls and placeholders only: below 4.5:1, never for readable copy.
           faint: v('color-text-disabled'),
           inverse: v('color-text-inverse'),
           link: v('color-text-link'),

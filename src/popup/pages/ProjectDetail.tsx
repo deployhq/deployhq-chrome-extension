@@ -117,7 +117,7 @@ export default function ProjectDetail({ permalink, onNavigate }: ProjectDetailPr
           </Section>
         ) : servers.length === 0 ? (
           <Section title="Servers">
-            <p className="px-4 text-xs text-fg-faint">No servers configured</p>
+            <p className="px-4 text-xs text-fg-muted">No servers configured</p>
           </Section>
         ) : null;
       })()}
@@ -157,7 +157,7 @@ export default function ProjectDetail({ permalink, onNavigate }: ProjectDetailPr
       {/* Recent Deployments */}
       <Section title="Recent Deployments">
         {deployments.length === 0 ? (
-          <p className="px-4 text-xs text-fg-faint">No deployments yet</p>
+          <p className="px-4 text-xs text-fg-muted">No deployments yet</p>
         ) : (
           <ul className="divide-y divide-line">
             {deployments.slice(0, 5).map((dep) => (
@@ -166,7 +166,7 @@ export default function ProjectDetail({ permalink, onNavigate }: ProjectDetailPr
                   <div className="flex items-center gap-2">
                     <StatusBadge status={dep.status} />
                     {typeof dep.end_revision === 'string' && dep.end_revision && (
-                      <code className="text-xs text-fg-faint font-mono">
+                      <code className="text-xs text-fg-muted font-mono">
                         {dep.end_revision.slice(0, 7)}
                       </code>
                     )}
@@ -175,7 +175,7 @@ export default function ProjectDetail({ permalink, onNavigate }: ProjectDetailPr
                     {dep.servers?.map((s) => s.name).join(', ')}
                     {dep.branch && <> &middot; {dep.branch}</>}
                   </p>
-                  <p className="text-xs text-fg-faint mt-0.5">
+                  <p className="text-xs text-fg-muted mt-0.5">
                     {dep.deployer}
                     {dep.timestamps.completed_at && (
                       <> &middot; {formatRelativeTime(dep.timestamps.completed_at)}</>
@@ -224,7 +224,7 @@ function ServerRow({ server }: { server: Server }) {
         </p>
       </div>
       {typeof server.last_revision === 'string' && server.last_revision && (
-        <code className="text-xs text-fg-faint font-mono">
+        <code className="text-xs text-fg-muted font-mono">
           {server.last_revision.slice(0, 7)}
         </code>
       )}
@@ -235,7 +235,7 @@ function ServerRow({ server }: { server: Server }) {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="mt-1">
-      <h3 className="px-4 py-2 text-xs font-bold text-fg-muted uppercase tracking-wider bg-subtle">
+      <h3 className="px-4 py-2 text-xs font-bold text-fg-muted uppercase tracking-wider bg-neutral-soft-strong">
         {title}
       </h3>
       {children}

@@ -61,7 +61,7 @@ export default function Settings({ onNavigate, theme, onThemeChange }: SettingsP
                   onClick={() => handleScopeChange(option)}
                   className={`flex-1 text-xs py-1.5 rounded font-medium transition-colors ${
                     settings.notificationScope === option
-                      ? 'bg-surface text-fg shadow-sm'
+                      ? 'bg-accent text-accent-on'
                       : 'text-fg-muted hover:text-fg'
                   }`}
                 >
@@ -96,7 +96,7 @@ export default function Settings({ onNavigate, theme, onThemeChange }: SettingsP
               onClick={() => onThemeChange(option)}
               className={`flex-1 text-xs py-1.5 rounded font-medium transition-colors ${
                 theme === option
-                  ? 'bg-surface text-fg shadow-sm'
+                  ? 'bg-accent text-accent-on'
                   : 'text-fg-muted hover:text-fg'
               }`}
             >
@@ -119,7 +119,7 @@ export default function Settings({ onNavigate, theme, onThemeChange }: SettingsP
             setSettings({ ...settings, pollIntervalSeconds: val });
             await saveSettings({ pollIntervalSeconds: val });
           }}
-          className="w-full text-sm px-3 py-2 border border-line-control rounded focus:outline-none focus:border-accent focus:shadow-focus bg-surface text-fg"
+          className="w-full text-sm px-3 py-2 border border-line-control rounded focus:outline-none focus:border-focus focus:shadow-focus bg-surface text-fg"
         >
           <option value={30}>30 seconds</option>
           <option value={60}>1 minute</option>
@@ -137,7 +137,7 @@ export default function Settings({ onNavigate, theme, onThemeChange }: SettingsP
         </button>
       </div>
 
-      <p className="text-center text-xs text-fg-faint pt-2">
+      <p className="text-center text-xs text-fg-muted pt-2">
         DeployHQ Chrome Extension v1.0.0
       </p>
     </div>

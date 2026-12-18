@@ -17,7 +17,7 @@ function DeltaIndicator({
   negativeColor?: string;
 }) {
   if (delta === null) return null;
-  if (delta === 0) return <span className="text-xs text-fg-faint">&mdash;</span>;
+  if (delta === 0) return <span className="text-xs text-fg-muted">&mdash;</span>;
 
   const isPositive = delta > 0;
   const color = isPositive ? positiveColor : negativeColor;
