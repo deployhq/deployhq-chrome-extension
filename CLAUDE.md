@@ -22,7 +22,7 @@ npm run typecheck    # TypeScript check only
 ## Tech Stack
 
 - **TypeScript**, **React 18**, **Tailwind CSS 3**
-- **Vite 5** with `@crxjs/vite-plugin` for Chrome extension bundling
+- **Vite 6** with `@crxjs/vite-plugin` for Chrome extension bundling
 - **Manifest V3** (required for Chrome Web Store)
 
 ## Architecture
