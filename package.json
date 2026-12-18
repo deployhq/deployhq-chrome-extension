@@ -1,6 +1,6 @@
 {
   "name": "deployhq-chrome-extension",
-  "version": "1.0.3",
+  "version": "1.1.0",
   "description": "DeployHQ Chrome Extension - Deploy from GitHub, GitLab & Bitbucket",
   "private": true,
   "type": "module",
