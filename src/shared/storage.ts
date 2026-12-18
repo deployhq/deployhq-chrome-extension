@@ -1,7 +1,7 @@
 import type { Credentials } from './types';
 
-const CREDENTIALS_KEY = 'deployhq_credentials';
-const SETTINGS_KEY = 'deployhq_settings';
+export const CREDENTIALS_KEY = 'deployhq_credentials';
+export const SETTINGS_KEY = 'deployhq_settings';
 
 export type ThemePreference = 'light' | 'dark' | 'system';
 export type NotificationScope = 'all' | 'starred';
