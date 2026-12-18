@@ -2,8 +2,233 @@
 @tailwind components;
 @tailwind utilities;
 
+/* DeployHQ design system tokens, mirrored from the app's
+   app/frontend/design_system/tokens.css. Components use the semantic
+   --ds-color-* tokens through tailwind.config.ts, never raw palette values. */
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/DMSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/DMSans-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/DMSans-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  /* ---- Palette ------------------------------------------------------- */
+  --ds-purple-50: #f3f1ff;
+  --ds-purple-100: #e4dfff;
+  --ds-purple-300: #a8b2fa;
+  --ds-purple-500: #5740cf;
+  --ds-purple-600: #4f3fa2;
+  --ds-purple-700: #4b25bb;
+  --ds-violet-300: #bb9bff;
+  --ds-violet-500: #662fe0;
+  --ds-mint-500: #40cf9f;
+  --ds-mint-600: #48bf97;
+  --ds-tolopea: #150547;
+  --ds-navy-900: #0f0826;
+  --ds-navy-700: #1a0f3a;
+
+  --ds-white: #ffffff;
+  --ds-gray-50: #f7f7f7;
+  --ds-gray-100: #eaeaea;
+  --ds-gray-200: #d7d7d7;
+  --ds-gray-400: #9a9a9a;
+  --ds-gray-500: #7b7b7b;
+  --ds-gray-600: #5d5d5d;
+  --ds-gray-800: #333333;
+  --ds-gray-900: #1a1a1a;
+
+  --ds-success-50: #e7f8ed;
+  --ds-success-100: #d4f2df;
+  --ds-success-200: #a8e5bf;
+  --ds-success-300: #79d89c;
+  --ds-success-500: #33ad60;
+  --ds-success-700: #1e6639;
+  --ds-info-50: #e0f4fd;
+  --ds-info-100: #c9f2fd;
+  --ds-info-200: #99e7fa;
+  --ds-info-300: #63daf8;
+  --ds-info-500: #0abae5;
+  --ds-info-700: #066b84;
+  --ds-warning-50: #fef7ec;
+  --ds-warning-100: #fdefd9;
+  --ds-warning-300: #f8ce8c;
+  --ds-warning-500: #f3ae3f;
+  --ds-warning-800: #734a07;
+  --ds-error-50: #fdecec;
+  --ds-error-100: #fcdada;
+  --ds-error-200: #f8b4b4;
+  --ds-error-300: #f59494;
+  --ds-error-500: #ee4949;
+  --ds-error-600: #e51515;
+  --ds-error-700: #ad1010;
+
+  /* ---- Semantic: light ----------------------------------------------- */
+  --ds-color-text: var(--ds-gray-900);
+  --ds-color-text-muted: var(--ds-gray-600);
+  --ds-color-text-disabled: var(--ds-gray-400);
+  --ds-color-text-inverse: var(--ds-white);
+  --ds-color-text-link: var(--ds-purple-500);
+  --ds-color-text-link-hover: var(--ds-purple-700);
+
+  --ds-color-bg-page: var(--ds-gray-50);
+  --ds-color-bg-surface: var(--ds-white);
+  --ds-color-bg-inverse: var(--ds-tolopea);
+  --ds-color-bg-header: var(--ds-tolopea);
+
+  --ds-color-border: var(--ds-gray-100);
+  --ds-color-border-strong: var(--ds-gray-200);
+  --ds-color-border-control: var(--ds-gray-500);
+
+  --ds-color-accent: var(--ds-purple-500);
+  --ds-color-accent-hover: var(--ds-purple-600);
+  --ds-color-accent-active: var(--ds-purple-700);
+  --ds-color-accent-text: var(--ds-purple-500);
+  --ds-color-on-accent: var(--ds-white);
+  --ds-color-focus: var(--ds-purple-500);
+  --ds-focus-glow: 0 0 0 3px rgba(87, 64, 207, 0.2);
+
+  --ds-color-neutral-fg: var(--ds-gray-600);
+  --ds-color-neutral-soft: var(--ds-gray-50);
+  --ds-color-neutral-soft-strong: var(--ds-gray-100);
+  --ds-color-neutral-border: var(--ds-gray-100);
+  --ds-color-neutral-solid: var(--ds-gray-800);
+  --ds-color-neutral-on-solid: var(--ds-white);
+  --ds-color-neutral-dot: var(--ds-gray-400);
+
+  --ds-color-accent-fg: var(--ds-purple-600);
+  --ds-color-accent-soft: var(--ds-purple-50);
+  --ds-color-accent-soft-strong: var(--ds-purple-100);
+  --ds-color-accent-border: var(--ds-purple-100);
+  --ds-color-accent-dot: var(--ds-purple-500);
+
+  --ds-color-success-fg: var(--ds-success-700);
+  --ds-color-success-soft: var(--ds-success-50);
+  --ds-color-success-soft-strong: var(--ds-success-100);
+  --ds-color-success-border: var(--ds-success-200);
+  --ds-color-success-solid: var(--ds-mint-500);
+  --ds-color-success-solid-hover: var(--ds-mint-600);
+  --ds-color-success-on-solid: var(--ds-tolopea);
+  --ds-color-success-dot: var(--ds-success-500);
+
+  --ds-color-info-fg: var(--ds-info-700);
+  --ds-color-info-soft: var(--ds-info-50);
+  --ds-color-info-soft-strong: var(--ds-info-100);
+  --ds-color-info-border: var(--ds-info-200);
+  --ds-color-info-solid: var(--ds-info-700);
+  --ds-color-info-on-solid: var(--ds-white);
+  --ds-color-info-dot: var(--ds-info-500);
+
+  --ds-color-warning-fg: var(--ds-warning-800);
+  --ds-color-warning-soft: var(--ds-warning-50);
+  --ds-color-warning-soft-strong: var(--ds-warning-100);
+  --ds-color-warning-border: var(--ds-warning-300);
+  --ds-color-warning-solid: var(--ds-warning-500);
+  --ds-color-warning-on-solid: var(--ds-tolopea);
+  --ds-color-warning-dot: var(--ds-warning-500);
+
+  --ds-color-danger-fg: var(--ds-error-700);
+  --ds-color-danger-soft: var(--ds-error-50);
+  --ds-color-danger-soft-strong: var(--ds-error-100);
+  --ds-color-danger-border: var(--ds-error-200);
+  --ds-color-danger-solid: var(--ds-error-600);
+  --ds-color-danger-solid-hover: var(--ds-error-700);
+  --ds-color-danger-on-solid: var(--ds-white);
+  --ds-color-danger-dot: var(--ds-error-500);
+
+  --ds-shadow-sm: 0 1px 2px rgba(15, 8, 38, 0.04), 0 1px 1px rgba(15, 8, 38, 0.03);
+  --ds-shadow-md: 0 4px 12px rgba(15, 8, 38, 0.06), 0 1px 2px rgba(15, 8, 38, 0.04);
+  --ds-shadow-lg: 0 10px 30px rgba(15, 8, 38, 0.08), 0 2px 6px rgba(15, 8, 38, 0.04);
+}
+
+/* ---- Semantic: dark (deep navy) -------------------------------------- */
+.dark {
+  color-scheme: dark;
+
+  --ds-color-text: var(--ds-white);
+  --ds-color-text-muted: rgba(255, 255, 255, 0.7);
+  --ds-color-text-disabled: rgba(255, 255, 255, 0.4);
+  --ds-color-text-inverse: var(--ds-gray-900);
+  --ds-color-text-link: var(--ds-violet-300);
+  --ds-color-text-link-hover: var(--ds-white);
+
+  --ds-color-bg-page: var(--ds-navy-900);
+  --ds-color-bg-surface: var(--ds-navy-700);
+  --ds-color-bg-inverse: var(--ds-white);
+  --ds-color-bg-header: var(--ds-navy-700);
+
+  --ds-color-border: rgba(255, 255, 255, 0.1);
+  --ds-color-border-strong: rgba(255, 255, 255, 0.16);
+  --ds-color-border-control: rgba(255, 255, 255, 0.4);
+
+  --ds-color-accent-text: var(--ds-violet-300);
+  --ds-color-focus: var(--ds-violet-300);
+  --ds-focus-glow: 0 0 0 3px rgba(187, 155, 255, 0.3);
+
+  --ds-color-neutral-fg: rgba(255, 255, 255, 0.75);
+  --ds-color-neutral-soft: rgba(255, 255, 255, 0.06);
+  --ds-color-neutral-soft-strong: rgba(255, 255, 255, 0.1);
+  --ds-color-neutral-border: rgba(255, 255, 255, 0.14);
+  --ds-color-neutral-solid: var(--ds-gray-100);
+  --ds-color-neutral-on-solid: var(--ds-gray-900);
+  --ds-color-neutral-dot: rgba(255, 255, 255, 0.5);
+
+  --ds-color-accent-fg: var(--ds-violet-300);
+  --ds-color-accent-soft: rgba(102, 47, 224, 0.2);
+  --ds-color-accent-soft-strong: rgba(102, 47, 224, 0.3);
+  --ds-color-accent-border: rgba(187, 155, 255, 0.3);
+  --ds-color-accent-dot: var(--ds-violet-300);
+
+  --ds-color-success-fg: var(--ds-success-300);
+  --ds-color-success-soft: rgba(51, 173, 96, 0.16);
+  --ds-color-success-soft-strong: rgba(51, 173, 96, 0.24);
+  --ds-color-success-border: rgba(121, 216, 156, 0.35);
+  --ds-color-success-dot: var(--ds-success-300);
+
+  --ds-color-info-fg: var(--ds-info-300);
+  --ds-color-info-soft: rgba(10, 186, 229, 0.16);
+  --ds-color-info-soft-strong: rgba(10, 186, 229, 0.24);
+  --ds-color-info-border: rgba(99, 218, 248, 0.35);
+  --ds-color-info-dot: var(--ds-info-300);
+
+  --ds-color-warning-fg: var(--ds-warning-300);
+  --ds-color-warning-soft: rgba(243, 174, 63, 0.16);
+  --ds-color-warning-soft-strong: rgba(243, 174, 63, 0.24);
+  --ds-color-warning-border: rgba(248, 206, 140, 0.35);
+  --ds-color-warning-dot: var(--ds-warning-300);
+
+  --ds-color-danger-fg: var(--ds-error-300);
+  --ds-color-danger-soft: rgba(238, 73, 73, 0.16);
+  --ds-color-danger-soft-strong: rgba(238, 73, 73, 0.24);
+  --ds-color-danger-border: rgba(245, 148, 148, 0.35);
+  --ds-color-danger-dot: var(--ds-error-300);
+
+  --ds-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --ds-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.35);
+  --ds-shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   transition: background-color 0.15s ease, color 0.15s ease;
 }

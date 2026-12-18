@@ -1,6 +1,6 @@
 import { api } from '@/shared/api';
 import { getCredentials, getSettings, CREDENTIALS_KEY, SETTINGS_KEY } from '@/shared/storage';
-import { POLL_ALARM_NAME, STATUS_COLORS } from '@/shared/constants';
+import { POLL_ALARM_NAME, BADGE_COLORS } from '@/shared/constants';
 import type { DeploymentStatus, Project } from '@/shared/types';
 import type { NotificationScope } from '@/shared/storage';
 
@@ -230,19 +230,19 @@ function updateBadge(state: 'ok' | 'running' | 'failed' | 'error' | 'disconnecte
   switch (state) {
     case 'running':
       chrome.action.setBadgeText({ text: '▶' });
-      chrome.action.setBadgeBackgroundColor({ color: STATUS_COLORS.running });
+      chrome.action.setBadgeBackgroundColor({ color: BADGE_COLORS.running });
       break;
     case 'completed':
       chrome.action.setBadgeText({ text: '✓' });
-      chrome.action.setBadgeBackgroundColor({ color: STATUS_COLORS.completed });
+      chrome.action.setBadgeBackgroundColor({ color: BADGE_COLORS.completed });
       break;
     case 'failed':
       chrome.action.setBadgeText({ text: '!' });
-      chrome.action.setBadgeBackgroundColor({ color: STATUS_COLORS.failed });
+      chrome.action.setBadgeBackgroundColor({ color: BADGE_COLORS.failed });
       break;
     case 'error':
       chrome.action.setBadgeText({ text: '?' });
-      chrome.action.setBadgeBackgroundColor({ color: '#6b7280' });
+      chrome.action.setBadgeBackgroundColor({ color: BADGE_COLORS.error });
       break;
     case 'disconnected':
       chrome.action.setBadgeText({ text: '' });

@@ -91,7 +91,7 @@ src/
     api.ts                       # DeployHQ API client (HTTP Basic Auth)
     types.ts                     # TypeScript types matching API responses
     storage.ts                   # Chrome storage wrapper
-    constants.ts                 # Status colors, protocol labels
+    constants.ts                 # Badge colors, status/protocol labels
 ```
 
 ## API

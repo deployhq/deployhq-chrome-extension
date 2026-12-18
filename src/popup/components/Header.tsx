@@ -29,12 +29,12 @@ export default function Header({ view, onNavigate, isDark, onToggleTheme }: Head
   };
 
   return (
-    <header className="bg-deployhq-900 dark:bg-gray-800 text-white px-4 py-3 flex items-center justify-between shrink-0">
+    <header className="bg-header text-white px-4 py-3 flex items-center justify-between shrink-0">
       <div className="flex items-center gap-2">
         {showBack && (
           <button
             onClick={handleBack}
-            className="p-1 hover:bg-deployhq-800 dark:hover:bg-gray-700 rounded transition-colors"
+            className="p-1 hover:bg-white/10 rounded transition-colors"
             aria-label="Go back"
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -54,13 +54,13 @@ export default function Header({ view, onNavigate, isDark, onToggleTheme }: Head
             <path d="M17 14l3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" opacity="0.5"/>
             <path d="M10 18l2 4 2-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" opacity="0.6"/>
           </svg>
-          <h1 className="text-sm font-semibold tracking-wide">DeployHQ</h1>
+          <h1 className="text-sm font-bold tracking-wide">DeployHQ</h1>
         </button>
       </div>
       <div className="flex items-center gap-1">
         <button
           onClick={onToggleTheme}
-          className="p-1 hover:bg-deployhq-800 dark:hover:bg-gray-700 rounded transition-colors"
+          className="p-1 hover:bg-white/10 rounded transition-colors"
           aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
         >
           {isDark ? (
@@ -75,7 +75,7 @@ export default function Header({ view, onNavigate, isDark, onToggleTheme }: Head
         </button>
         <button
           onClick={() => onNavigate({ type: 'settings' })}
-          className="p-1 hover:bg-deployhq-800 dark:hover:bg-gray-700 rounded transition-colors"
+          className="p-1 hover:bg-white/10 rounded transition-colors"
           aria-label="Settings"
         >
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
