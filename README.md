@@ -71,7 +71,7 @@ npm run typecheck    # TypeScript check only
 ## Tech Stack
 
 - **TypeScript**, **React 18**, **Tailwind CSS 3**
-- **Vite 5** with `@crxjs/vite-plugin` for Manifest V3 bundling
+- **Vite 6** with `@crxjs/vite-plugin` for Manifest V3 bundling
 - **Chrome Extension Manifest V3** — service workers, content scripts, local storage
 
 ## Architecture
