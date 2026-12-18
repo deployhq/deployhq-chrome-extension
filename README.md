@@ -1,3 +1,25 @@
+---
+tags:
+  - TypeScript
+  - React
+  - Vite
+  - Tailwind CSS
+  - Chrome Extension
+tools:
+  - React 18
+  - Vite 6
+  - Tailwind CSS 3
+  - '@crxjs/vite-plugin'
+services:
+  - DeployHQ
+  - Chrome Web Store
+  - Google OAuth2
+platforms:
+  - Chrome
+  - GitHub
+  - GitLab
+  - Bitbucket
+---
 # DeployHQ Chrome Extension
 
 A Chrome extension for [DeployHQ](https://www.deployhq.com) — an automated deployment platform that lets you deploy code from your Git repositories (GitHub, GitLab, Bitbucket, and more) to your servers via FTP, SFTP, SSH, and other protocols.

@@ -1,3 +1,24 @@
+---
+tags:
+  - TypeScript
+  - React
+  - Tailwind CSS
+  - Vite
+  - Chrome Extension
+tools:
+  - '@crxjs/vite-plugin'
+  - DeployHQ API
+  - Chrome DevTools
+frameworks:
+  - React 18
+  - Tailwind CSS 3
+  - Vite 6
+companies:
+  - DeployHQ
+  - GitHub
+  - GitLab
+  - Bitbucket
+---
 # CLAUDE.md
 
 This file provides guidance to Claude Code when working with this repository.
