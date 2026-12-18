@@ -138,7 +138,7 @@ export default function Settings({ onNavigate, theme, onThemeChange }: SettingsP
       </div>
 
       <p className="text-center text-xs text-fg-muted pt-2">
-        DeployHQ Chrome Extension v1.0.0
+        DeployHQ Chrome Extension v{chrome.runtime.getManifest().version}
       </p>
     </div>
   );
